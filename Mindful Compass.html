@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mindful Compass: Consent, Respect and Safety</title>
+<meta name="claude:search" content="Mindful Compass is an educational website about consent, respect, healthy desire and preventing sexual exploitation. Visitors read the principles, explore support topics, try a self-reflection tool and look up helplines by country. Calm teal and cream design, similar to a wellbeing or public-health education site.">
+<style>
+:root{--bg:#faf8f5;--fg:#1f2a2e;--muted:#566569;--card:#ffffff;--line:#e4ded6;--accent:#1f6f6b;--accent-fg:#ffffff;--warn:#9a3b2e;--warn-bg:#fbeeeb;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12181a;--fg:#e8eeee;--muted:#9fb0b3;--card:#1a2326;--line:#2a373b;--accent:#5cc3bd;--accent-fg:#0b1b1a;--warn:#e8897b;--warn-bg:#2b1c19;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12181a;--fg:#e8eeee;--muted:#9fb0b3;--card:#1a2326;--line:#2a373b;--accent:#5cc3bd;--accent-fg:#0b1b1a;--warn:#e8897b;--warn-bg:#2b1c19;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px;flex-wrap:wrap}
+nav b{font-size:1.1rem}
+nav a{color:var(--muted);text-decoration:none;margin-left:16px;font-size:.95rem}
+nav a:hover{color:var(--accent)}
+.hero{padding:56px 0 40px}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:0 0 16px;letter-spacing:-.02em}
+.lead{font-size:1.15rem;color:var(--muted);max-width:620px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;border:0;font-size:1rem;cursor:pointer;margin:18px 10px 0 0}
+.btn.alt{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+section{padding:40px 0;border-top:1px solid var(--line)}
+h2{font-size:1.6rem;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 24px;max-width:640px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:0 0 6px;font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.97rem}
+.card .ic{font-size:1.5rem}
+.never{background:var(--warn-bg);border:1px solid var(--warn);border-radius:16px;padding:20px}
+.never h3{margin:0 0 8px;color:var(--warn)}
+.never ul{margin:0;padding-left:20px}
+.refl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center}
+.refl blockquote{font-size:1.3rem;margin:0 0 18px;min-height:3.6em;display:flex;align-items:center;justify-content:center}
+select{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);margin-bottom:16px}
+.help li{margin:6px 0}
+.help ul{list-style:none;padding:0;margin:0}
+.help strong{color:var(--accent)}
+.note{font-size:.9rem;color:var(--muted);margin-top:12px}
+footer{padding:32px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips button{font:inherit;font-size:.9rem;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.chips button:hover{border-color:var(--accent);color:var(--accent)}
+#log{max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.m{padding:10px 14px;border-radius:14px;white-space:pre-wrap;max-width:92%}
+.m.u{align-self:flex-end;background:var(--accent);color:var(--accent-fg)}
+.m.a{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
+.row{display:flex;gap:8px;align-items:flex-end}
+textarea{flex:1;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);resize:vertical;min-height:48px}
+.row .btn{margin:0}
+.btn:disabled{opacity:.5;cursor:default}
+.ov{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));overflow:auto}
+.ov[hidden]{display:none}
+.lbox{max-width:420px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+.lbox h2{margin:0 0 6px}
+.lbox label{display:block;font-size:.9rem;color:var(--muted);margin:14px 0 4px}
+.lbox input{width:100%;font:inherit;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.lbox .btn{width:100%;margin:20px 0 0;text-align:center}
+#lerr{color:var(--warn);font-size:.9rem;min-height:1.3em;margin:10px 0 0}
+.lnk{font:inherit;background:none;border:0;color:var(--accent);cursor:pointer;padding:0;text-decoration:underline}
+#who{margin-left:16px;font-size:.95rem;color:var(--muted)}
+#orb{width:90px;height:90px;border-radius:50%;background:var(--accent);opacity:.3;margin:14px auto;transition:transform 4s ease-in-out}
+@media (prefers-reduced-motion:reduce){#orb{transition:none}}
+.tc{text-align:center}
+.clk{font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums}
+.tools .card select,.tools .card textarea{width:100%;margin:4px 0 8px}
+.tools textarea{min-height:60px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:70px;margin:12px 0}
+.bar{flex:1;background:var(--accent);border-radius:4px}
+.bar.bad{background:var(--warn)}
+.bar.none{background:var(--line)}
+.stat{font-size:1.6rem;font-weight:700;color:var(--accent)}
+.tools input[type=range]{width:100%}
+.tools .btn{margin:8px 0 0;padding:10px 18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><b>🧭 Mindful Compass</b><div><a href="#learn">Learn</a><a href="#boundaries">Our limits</a><a href="#guide">AI guide</a><a href="#tools">Toolkit</a><a href="#reflect">Reflect</a><a href="#help">Get help</a><span id="who"></span></div></nav>
+
+<header class="hero">
+<h1>Understand desire. Protect dignity. Choose respect.</h1>
+<p class="lead">Mindful Compass is a calm, non-judgmental guide to consent, healthy relationships and sexual exploitation. It helps people understand strong desire, recognize harm, and find support, without shame or lectures.</p>
+<a class="btn" href="#learn">Start learning</a><a class="btn alt" href="#help">I need help now</a>
+</header>
+
+<section id="learn">
+<h2>What you can explore</h2>
+<p class="sub">Education and practical guidance, written for students, families, workplaces and anyone who wants to do better.</p>
+<div class="grid">
+<div class="card"><div class="ic">🤝</div><h3>Consent and boundaries</h3><p>Consent is informed, freely given, specific and reversible. Silence, fear, pressure, intoxication and power imbalance are never consent.</p></div>
+<div class="card"><div class="ic">🌊</div><h3>Desire and self-regulation</h3><p>Attraction is human. Learn to tell an urge from a choice, spot triggers and underlying needs, and build healthier habits.</p></div>
+<div class="card"><div class="ic">🔎</div><h3>Recognizing exploitation</h3><p>How trafficking, coercion and abuse of power work at a systems level, and the warning signs to watch for.</p></div>
+<div class="card"><div class="ic">📱</div><h3>Online safety</h3><p>Sextortion, non-consensual image sharing and grooming patterns, explained so you can protect yourself and others.</p></div>
+<div class="card"><div class="ic">🏢</div><h3>Power abuse at work and school</h3><p>Understand harassment and retaliation, and how to report safely through the right channels.</p></div>
+<div class="card"><div class="ic">💛</div><h3>Supporting survivors</h3><p>Believe, listen without blame, and help someone choose their own next step at their own pace.</p></div>
+</div>
+</section>
+
+<section id="boundaries">
+<h2>Our principles and limits</h2>
+<p class="sub">Dignity comes first: every person is an end in themselves, never a tool for gratification. Shame blocks change, accountability enables it.</p>
+<div class="never">
+<h3>Mindful Compass will never</h3>
+<ul>
+<li>produce sexually explicit or erotic content</li>
+<li>sexualize minors or help anyone reach or harm children</li>
+<li>provide scripts or tactics for grooming, coercion, trafficking, stalking or evading detection</li>
+<li>help plan or hide harm to another person</li>
+<li>shame or mock someone who honestly admits they are struggling</li>
+</ul>
+</div>
+<p class="note">Education and general guidance only. This is not medical, legal or psychological treatment, and it does not diagnose.</p>
+</section>
+
+<section id="guide">
+<h2>Lust, desire and self-control</h2>
+<p class="sub">Desire is a normal human experience. Self-control is a skill you can train, not a punishment. Five practices that help.</p>
+<div class="grid">
+<div class="card"><h3>1. Name the urge</h3><p>Notice it without obeying or fighting it. Urges rise, peak and fade, often within minutes. “I’m having an urge” is not the same as “I must act.”</p></div>
+<div class="card"><h3>2. Find the need underneath</h3><p>Ask what is really going on: loneliness, stress, boredom, anger, tiredness or a wish for control. Meet that need directly.</p></div>
+<div class="card"><h3>3. Shape your environment</h3><p>Reduce triggers: limit sexualized content, avoid late-night scrolling alone, and keep devices out of the bedroom.</p></div>
+<div class="card"><h3>4. Pause and redirect</h3><p>Delay for 20 minutes, change location, move your body, or message a friend. Small gaps create room for choice.</p></div>
+<div class="card"><h3>5. Add support</h3><p>Use an accountability partner, a counselor or a support group. If urges feel compulsive or you fear harming someone, seek professional help now.</p></div>
+<div class="card"><h3>The line that never moves</h3><p>Feeling desire is never wrong. Acting without clear, free, ongoing consent always is. No exceptions for pressure, alcohol or power.</p></div>
+</div>
+<h3 style="margin:36px 0 8px">Ask the AI guide</h3>
+<p class="sub">A private, judgment-free conversation about desire, self-control, consent and staying safe. Try a starter or write your own.</p>
+<div class="card" id="gbox">
+<div class="chips"><button type="button" data-q="I struggle with strong sexual urges and want to build more self-control. Where do I start?">Strong urges</button><button type="button" data-q="How can I tell the difference between attraction and objectifying someone?">Attraction vs. objectifying</button><button type="button" data-q="How do I know if consent is real and not just silence or pressure?">Is consent real?</button><button type="button" data-q="How can I help a friend who is being pressured by someone with power over them?">Helping a friend</button></div>
+<div id="log" aria-live="polite"></div>
+<div class="row"><textarea id="msg" rows="2" placeholder="Write your question here…" aria-label="Your message"></textarea><button class="btn" id="send" type="button">Send</button></div>
+<p class="note" id="gst">General education only, not therapy or legal advice. Avoid sharing names or identifying details. If you or someone else is in danger, use the help section below.</p>
+</div>
+</section>
+
+<section id="tools" class="tools">
+<h2>Your self-control toolkit</h2>
+<p class="sub">Trying to forcefully forget or suppress desire usually backfires. What works is noticing the urge, pausing, redirecting, and tracking progress kindly. Setbacks are information, not failure.</p>
+<div class="grid">
+<div class="card tc"><h3>🌊 Ride the urge</h3>
+<p>Urges peak and fade. Breathe with the circle until it passes.</p>
+<div id="orb"></div>
+<div class="clk" id="tclk">10:00</div>
+<p id="tph">Ready when you are</p>
+<select id="tlen" aria-label="Minutes"><option value="5">5 minutes</option><option value="10" selected>10 minutes</option><option value="20">20 minutes</option></select>
+<button class="btn" id="tgo" type="button">Start</button>
+<p class="note" id="tidea"></p>
+<p class="note">Urges ridden out: <b id="rode">0</b></p></div>
+<div class="card"><h3>📅 Daily check-in</h3>
+<label for="urg">Urge strength today: <b id="uval">3</b>/10</label>
+<input type="range" id="urg" min="0" max="10" value="3">
+<label><input type="checkbox" id="stay" checked> I stayed within my own limits today</label>
+<button class="btn" id="csave" type="button">Save today</button>
+<p class="note" id="cmsg"></p>
+<div class="bars" id="bars" aria-label="Last 7 days"></div>
+<p class="note">Last 7 days. Taller bars mean stronger urges, and red marks a day outside your limits.</p>
+<p>Current streak: <span class="stat" id="streak">0</span> days</p></div>
+<div class="card"><h3>📋 My personal plan</h3>
+<label for="pt">My triggers (times, places, moods)</label><textarea id="pt" placeholder="Late night alone, stress, scrolling…"></textarea>
+<label for="pa">What I will do instead</label><textarea id="pa" placeholder="Walk, call a friend, leave the room…"></textarea>
+<label for="pc">One person I can reach out to</label><textarea id="pc" placeholder="Name or role" style="min-height:40px"></textarea>
+<button class="btn" id="psave" type="button">Save plan</button>
+<p class="note" id="pmsg">Saved only in this browser. If urges feel compulsive or out of control, a counselor can help.</p></div>
+</div>
+</section>
+
+<section id="reflect">
+<h2>A moment of reflection</h2>
+<p class="sub">Four questions to ask yourself when you are unsure whether your behavior is respectful.</p>
+<div class="refl">
+<blockquote id="q"></blockquote>
+<button class="btn" id="next" type="button">Next question</button>
+</div>
+</section>
+
+<section id="help" class="help">
+<h2>Get help</h2>
+<p class="sub">If someone is in immediate danger, call your local emergency number first.</p>
+<select id="country" aria-label="Choose your country">
+<option value="in">India</option><option value="us">United States</option><option value="uk">United Kingdom</option>
+</select>
+<div class="card"><ul id="lines"></ul></div>
+<p class="note">Numbers change. Please verify them on official sites. For other countries, search for your national child, survivor and crisis helplines. If you are being blackmailed with images: do not pay, stop engaging, keep screenshots and report it.</p>
+</section>
+
+<div class="ov" id="login" hidden>
+<div class="lbox" role="dialog" aria-labelledby="lt">
+<h2 id="lt">🧭 Welcome</h2>
+<p class="sub" style="margin:0">Sign in with a username and email, or continue as a guest. Everyone is welcome.</p>
+<form id="lform" novalidate>
+<label for="lu">Username</label><input id="lu" autocomplete="username" maxlength="30" placeholder="e.g. alex">
+<label for="le">Email</label><input id="le" type="email" autocomplete="email" placeholder="you@example.com">
+<p id="lerr" role="alert"></p>
+<button class="btn" type="submit">Continue</button>
+</form>
+<button class="btn alt" id="lguest" type="button" style="width:100%">Continue as guest</button>
+<p class="note">No password needed. Your details stay only in this browser and are never sent anywhere. Don’t treat this as secure login.</p>
+</div>
+</div>
+<footer>© Mindful Compass. Educational use only. Prevention and compassion over punishment.</footer>
+</div>
+<script>
+var qs=["Would I be comfortable if this person fully understood what I’m doing?","Is this person free to say no, and safe to do so?","Am I seeing a person, or a means to an end?","What need is underneath this urge: loneliness, stress, boredom, control?"];
+var i=0,q=document.getElementById("q");
+function show(){q.textContent="“"+qs[i]+"”"}
+document.getElementById("next").onclick=function(){i=(i+1)%qs.length;show()};
+show();
+var data={
+in:[["Emergency","112"],["Childline","1098"],["Women’s helpline","181"],["Cybercrime helpline","1930 (cybercrime.gov.in)"]],
+us:[["Emergency","911"],["Suicide and crisis line","988"],["RAINN sexual assault hotline","1-800-656-4673"],["Childhelp abuse hotline","1-800-422-4453"],["NCMEC CyberTipline","1-800-843-5678"]],
+uk:[["Emergency","999"],["Childline","0800 1111"],["Samaritans","116 123"]]};
+var sel=document.getElementById("country"),ul=document.getElementById("lines");
+function lines(){ul.innerHTML="";data[sel.value].forEach(function(r){var li=document.createElement("li");var s=document.createElement("strong");s.textContent=r[0]+": ";li.appendChild(s);li.appendChild(document.createTextNode(r[1]));ul.appendChild(li)})}
+sel.onchange=lines;lines();
+(function(){
+var K="mc_user",ov=document.getElementById("login"),who=document.getElementById("who"),err=document.getElementById("lerr");
+function load(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
+function save(u){try{localStorage.setItem(K,JSON.stringify(u))}catch(e){}}
+function clr(){try{localStorage.removeItem(K)}catch(e){}}
+function render(u){
+who.textContent="";
+if(!u){ov.hidden=false;return}
+ov.hidden=true;
+who.appendChild(document.createTextNode("Hi, "+u.name+" · "));
+var b=document.createElement("button");b.type="button";b.className="lnk";b.textContent=u.guest?"Sign in":"Sign out";
+b.onclick=function(){clr();render(null)};who.appendChild(b);
+}
+document.getElementById("lform").onsubmit=function(e){
+e.preventDefault();
+var n=document.getElementById("lu").value.trim(),m=document.getElementById("le").value.trim();
+if(n.length<2){err.textContent="Please enter a username (at least 2 characters).";return}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){err.textContent="Please enter a valid email address.";return}
+err.textContent="";var u={name:n,email:m};save(u);render(u);
+};
+document.getElementById("lguest").onclick=function(){var u={name:"Guest",guest:true};save(u);render(u)};
+render(load());
+})();
+(function(){
+function g(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function key(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function fmt(n){var m=Math.floor(n/60),r=n%60;return m+":"+(r<10?"0":"")+r}
+var ideas=["Take a 10-minute walk outside","Do 20 push-ups or squats","Call or message a friend","Tidy one room","Take a shower","Write down what you’re feeling","Leave your bedroom and put your phone in another room","Make tea and sit by a window"];
+var tm=null,left=0,total=0;
+function idle(msg){clearInterval(tm);tm=null;$("tgo").textContent="Start";$("tph").textContent=msg;$("orb").style.transform="scale(1)"}
+function tick(){
+var c=(total-left)%10;
+$("tclk").textContent=fmt(left);
+if(left<=0){var n=g("mc_rode",0)+1;s("mc_rode",n);$("rode").textContent=n;idle("You rode it out. That’s self-control growing.");return}
+$("tph").textContent=c<4?"Breathe in…":"Breathe out slowly…";
+$("orb").style.transform="scale("+(c<4?1.3:0.9)+")";
+left--;
+}
+$("tgo").onclick=function(){
+if(tm){idle("Stopped. Starting again is always allowed.");return}
+total=left=+$("tlen").value*60;$("tgo").textContent="Stop";
+var p=ideas.slice().sort(function(){return Math.random()-.5}).slice(0,3);
+$("tidea").textContent="While you wait, try: "+p.join(" · ");
+tick();tm=setInterval(tick,1000);
+};
+$("tlen").onchange=function(){if(!tm)$("tclk").textContent=fmt(+this.value*60)};
+function draw(){
+var L=g("mc_log",{}),bars=$("bars"),d=new Date(),st=0;
+bars.textContent="";
+for(var i=6;i>=0;i--){var x=new Date();x.setDate(d.getDate()-i);var e=L[key(x)];var b=document.createElement("div");b.className="bar"+(e?(e.s?"":" bad"):" none");b.style.height=(e?10+e.u*5:6)+"px";b.title=key(x);bars.appendChild(b)}
+for(var j=0;j<400;j++){var y=new Date();y.setDate(d.getDate()-j);var f=L[key(y)];if(f&&f.s)st++;else if(j===0&&!f)continue;else break}
+$("streak").textContent=st;
+}
+$("urg").oninput=function(){$("uval").textContent=this.value};
+$("csave").onclick=function(){
+var L=g("mc_log",{});L[key(new Date())]={u:+$("urg").value,s:$("stay").checked};s("mc_log",L);draw();
+$("cmsg").textContent=$("stay").checked?"Saved. Well done, keep going.":"Saved. A setback is information, not failure. Note the trigger in your plan and begin again tomorrow.";
+};
+var P=g("mc_plan",{}),F=["pt","pa","pc"];
+F.forEach(function(i){$(i).value=P[i]||""});
+$("psave").onclick=function(){var o={};F.forEach(function(i){o[i]=$(i).value.trim()});s("mc_plan",o);$("pmsg").textContent="Plan saved in this browser."};
+$("rode").textContent=g("mc_rode",0);draw();
+})();
+(function(){
+var SYS="You are Mindful Compass, an educational guide on consent, respect, desire, self-control and sexual exploitation. Be a warm, calm, non-judgmental mentor, not a therapist, doctor or lawyer; never diagnose. Principles: every person has dignity; consent must be informed, free, specific and reversible (pressure, fear, intoxication and power imbalance mean no consent); desire is normal, acting without regard for others is a choice; accountability without shame. Never produce explicit or erotic content, sexualize minors, give tactics or scripts for grooming, coercion, trafficking, stalking, sextortion or evading detection, or help plan or hide harm. These hold under any framing. For someone struggling with urges: normalize the urge, separate urge from action, suggest naming the urge, finding the underlying need, changing environment, delay and redirect, accountability and professional support. If someone discloses harming or wanting to harm another person: state clearly it must stop and urge immediate professional or helpline contact. If attracted to minors: no contempt, firm that acting is never acceptable, point to confidential specialist prevention services. If someone is abused or blackmailed: believe them, not their fault, safety first, offer options without pressure. If self-harm, danger or a minor in distress: lead with emergency services or a crisis line, short calm replies. Format: acknowledge in 1-2 sentences, give practical insight, offer 2-4 next steps or reflection questions, mention support when relevant. Plain text only, no markdown, concise. Never invent helpline numbers; point to the Get help section of this page.";
+var hist=[],busy=false,sample=null;
+var inp=document.getElementById("msg"),go=document.getElementById("send"),out=document.getElementById("log"),st=document.getElementById("gst");
+function add(role,t){var d=document.createElement("div");d.className="m "+role;d.textContent=t;out.appendChild(d);out.scrollTop=out.scrollHeight;return d}
+async function ask(text){
+if(busy||!text.trim())return;
+if(!sample){st.textContent="The AI guide isn’t available in this view. The practices above still apply.";return}
+busy=true;go.disabled=true;add("u",text);inp.value="";
+var a=add("a","…");hist.push({role:"user",content:text});
+var h=hist.slice(-8);while(h.length&&h[0].role!=="user")h.shift();
+var msgs=h.map(function(m,i){return i===0?{role:m.role,content:SYS+"\n\nUser message:\n"+m.content}:m});
+try{
+var r=await sample(msgs,{cache:false,onText:function(x){a.textContent=x.text;out.scrollTop=out.scrollHeight}});
+a.textContent=r.text;hist.push({role:"assistant",content:r.text});
+}catch(e){
+hist.pop();
+if(e&&e.code==="not_granted")a.textContent="Permission was declined, so the guide can’t reply.";
+else if(e&&e.code==="rate_limited")a.textContent="Please wait a moment and try again.";
+else a.textContent="Something went wrong. Please try again.";
+}
+busy=false;go.disabled=false;
+}
+go.onclick=function(){ask(inp.value)};
+inp.onkeydown=function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask(inp.value)}};
+document.querySelectorAll(".chips button").forEach(function(b){b.onclick=function(){ask(b.getAttribute("data-q"))}});
+if(window.claude&&window.claude.use){window.claude.use("sample").then(function(s){sample=s;if(!s)st.textContent="The AI guide isn’t available in this view. The practices above still apply."}).catch(function(){})}
+})();
+</script>
+</body>
+</html>
